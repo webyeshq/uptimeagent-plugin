@@ -40,14 +40,21 @@ You need an UptimeAgent account with at least one monitor.
 
 3. Open a pull request into `main`. A repository admin merges it and tags `vX.Y.Z`.
 4. Claude's directory picks the new version up and a reviewer publishes it. For ChatGPT, run
-   `scripts/build-openai-zip.sh` and upload `dist/uptimeagent-openai.zip` at
-   platform.openai.com/plugins.
+   `scripts/build-openai-zip.sh` (it refuses to build when the two versions differ) and upload
+   `dist/uptimeagent-openai.zip` at platform.openai.com/plugins.
 
 Keep the repository plain: no GitHub Actions, Git LFS, submodules, symlinks, `.gitattributes`
 export rules or `.DS_Store` files. Claude's directory refuses or holds a plugin that has them.
 
 The `investigate-incident` skill repeats the server's `investigate_incident` prompt, and the
 ChatGPT review cases name the server's tools. Change them when the server changes.
+
+`openai/mcp.json` puts OpenAI's sign-in settings in `extensions["com.openai"].auth` on the server
+entry. The open schema the file names does not allow that field, so a validator for it reports
+the entry, but OpenAI's submission reads the settings there
+([OpenAI's docs](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission),
+whose own example has the same shape). `authorizationUrl` and `tokenUrl` are the sign-in server's
+endpoints, as `https://app.uptimeagent.com/.well-known/oauth-authorization-server` publishes them.
 
 ## Licence
 
