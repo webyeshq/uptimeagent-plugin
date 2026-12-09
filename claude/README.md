@@ -48,9 +48,10 @@ The plugin runs no code on your machine. It points your assistant at one remote 
 - **What we record:** for each request, the IP address it came from. For each tool call, the tool,
   time, outcome and workspace, your account's identifier, and which assistant and OAuth client
   made the call. Usage analytics record your account's identifier, the assistant, its client name
-  and user agent, and the same call details. Neither records a tool's results, and apart from the
-  workspace, the only input either keeps is the id of the incident a tool was asked about (such
-  as INC-0042). Analytics never record hostnames or emails. See the
+  and user agent, and the same call details. Neither records a tool's results. Apart from the
+  workspace, the only inputs kept are the id of the incident or monitor a tool was asked about:
+  the record of each call keeps either, and analytics keep only the incident id (such as
+  INC-0042). Analytics never record hostnames or emails. See the
   [privacy policy](https://uptimeagent.com/privacy-policy).
 
 What you send to your assistant, and what it does with the answers, is governed by your
